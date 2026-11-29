@@ -1,4 +1,4 @@
-"""monthly_report.py - Feature F4: monthly report (Activity 7).
+# F4 Monthly Report - Aryan Rana"""monthly_report.py - Feature F4: monthly report (Activity 7).
 
 Shows total per category, share in %, a small text bar chart, the
 highest-spending category and a budget warning.
