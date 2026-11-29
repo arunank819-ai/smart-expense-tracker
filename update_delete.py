@@ -1,7 +1,8 @@
-F3 update and delete - Prakhar singh"""update_delete.py - Feature F3: change or remove an expense."""
+
+"""update_delete.py - Feature F3: change or remove an expense."""
 from storage import save_expenses, print_header
 from helpers import (get_amount, get_date, get_category, get_note,
-                     get_id, get_yes_no)
+                     get_id, get_yes_no, parse_date)
 
 
 def update_expense(expenses):
@@ -25,24 +26,15 @@ def update_expense(expenses):
         e.category = category
     date = input("New date YYYY-MM-DD: ").strip()
     if date != "":
-        e.date = get_date("Re-enter date YYYY-MM-DD: ", allow_blank=False) \
-            if not _valid_date(date) else date
+        clean = parse_date(date)
+        e.date = clean if clean is not None else \
+            get_date("Not a valid date. Enter YYYY-MM-DD: ", allow_blank=False)
     note = get_note("New note: ")
     if note != "":
         e.note = note
 
     save_expenses(expenses)
     print("Expense updated.")
-
-
-def _valid_date(text):
-    from datetime import datetime
-    try:
-        datetime.strptime(text, "%Y-%m-%d")
-        return True
-    except ValueError:
-        print("Error: use the format YYYY-MM-DD.")
-        return False
 
 
 def delete_expense(expenses):
@@ -61,3 +53,10 @@ def delete_expense(expenses):
         print("Expense deleted.")
     else:
         print("Nothing was deleted.")
+Zaruri baat
+
+Naya update_delete.py ab helpers.py se parse_date use karta hai. Isliye helpers.py bhi naya wala repo me hona chahiye, warna program error dega (cannot import name 'parse_date'). Sabse pehle helpers.py update karwao (Abhishek ya tum), phir Prakhar update_delete.py badle.
+
+helpers.py tumhare paas helpers.py file me hai jo maine pehle bheji thi. Tum chaho to khud kar do: repo me helpers.py kholo, pencil icon, Ctrl + A, Delete, nayi file ka poora code paste, Commit changes.
+
+Dono files badalne ke baad repo ka code latest ho jayega aur mere bheje hue screenshots wale outputs jaisa hi chalega.
